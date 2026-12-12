@@ -27,3 +27,4 @@ PR 练习行
 
 This line was added on the remote by a colleague.
 ## 用途：练习 git 与 GitHub 的日常操作
+## 用途：练习 git 与 GitHub 的日常操作
