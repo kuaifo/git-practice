@@ -1,0 +1,33 @@
+name: basic-check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 检查 README 是否存在
+        run: |
+          if [ -f README.md ]; then
+            echo "README.md 存在"
+          else
+            echo "README.md 不见了"
+            exit 1
+          fi
+
+      - name: 检查有没有残留的冲突标记
+        run: |
+          if grep -rn "^<<<<<<<" --include="*.md" . ; then
+            echo "发现未解决的冲突标记"
+            exit 1
+          else
+            echo "没有残留标记，很好"
+          fi
+
+      - name: 显示最近 3 条提交
+        run: git log --oneline -3
