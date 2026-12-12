@@ -31,3 +31,4 @@ This line was added on the remote by a colleague.
 ## 练习：好提交信息
 ## 测试分支保护
 ## 分支保护测试
+<<<<<<< HEAD
